@@ -102,4 +102,33 @@ document.addEventListener('DOMContentLoaded', () => {
       form_id: 'lead-form'
     });
   });
+
+  
+});
+// Obsługa cofnięcia zgód Cookiebot i przeładowania strony
+let previousConsent = null;
+
+window.addEventListener('CookiebotOnConsentReady', function () {
+  const currentConsent = {
+    statistics: Cookiebot.consent.statistics,
+    marketing: Cookiebot.consent.marketing,
+    preferences: Cookiebot.consent.preferences
+  };
+
+  // Jeśli mamy już zapisany stan, porównujemy go z nowym
+  if (previousConsent !== null) {
+    const withdrawn = 
+      (previousConsent.statistics && !currentConsent.statistics) ||
+      (previousConsent.marketing && !currentConsent.marketing) ||
+      (previousConsent.preferences && !currentConsent.preferences);
+    
+    if (withdrawn) {
+      // Cofnięto zgodę - przeładowujemy stronę, aby ubić stare skrypty
+      window.location.reload();
+      return; 
+    }
+  }
+  
+  // Zapisujemy stan do porównania przy kolejnej interakcji
+  previousConsent = currentConsent;
 });
