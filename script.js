@@ -109,26 +109,25 @@ document.addEventListener('DOMContentLoaded', () => {
 let previousConsent = null;
 
 window.addEventListener('CookiebotOnConsentReady', function () {
+  if (!window.Cookiebot || !Cookiebot.consent) return;
+
   const currentConsent = {
     statistics: Cookiebot.consent.statistics,
     marketing: Cookiebot.consent.marketing,
     preferences: Cookiebot.consent.preferences
   };
 
-  // Jeśli mamy już zapisany stan, porównujemy go z nowym
   if (previousConsent !== null) {
-    const withdrawn = 
+    const withdrawn =
       (previousConsent.statistics && !currentConsent.statistics) ||
       (previousConsent.marketing && !currentConsent.marketing) ||
       (previousConsent.preferences && !currentConsent.preferences);
-    
+
     if (withdrawn) {
-      // Cofnięto zgodę - przeładowujemy stronę, aby ubić stare skrypty
       window.location.reload();
-      return; 
+      return;
     }
   }
-  
-  // Zapisujemy stan do porównania przy kolejnej interakcji
+
   previousConsent = currentConsent;
 });
