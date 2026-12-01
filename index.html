@@ -75,7 +75,7 @@
         <h2>Przetestuj za darmo – odbierz lekcję próbną</h2>
         <p class="section-intro">Wypełnij poniższe dane, aby zarezerwować miejsce na bezpłatnych zajęciach pokazowych (wersja demonstracyjna).</p>
 
-        <form id="rejestracja-form" novalidate>
+        <form id="lead-form" novalidate>
           <div class="form-group">
             <label for="first-name">Imię <span class="required" aria-hidden="true">*</span></label>
             <input type="text" id="first-name" name="first-name" placeholder="Wpisz swoje imię" required>
@@ -112,7 +112,13 @@
     <div class="container">
       <p>Projekt edukacyjny / oferta demonstracyjna – Kurs „Wzór na Maturę”.</p>
     </div>
-    <button type="button" onclick="Cookiebot.renew()" class="btn btn-secondary" style="margin-top: 15px;">Ustawienia prywatności</button>
+    <button
+      type="button"
+      onclick="if (window.Cookiebot) { Cookiebot.renew(); } else { alert('Cookiebot nie jest załadowany (sprawdź AdBlocka, publikację GTM lub domenę w panelu Cookiebot).'); }"
+      class="btn btn-secondary"
+      style="margin-top: 15px;">
+      Ustawienia prywatności
+    </button>
   </footer>
 
   <script src="script.js" defer></script>
